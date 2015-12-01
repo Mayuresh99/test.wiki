@@ -8,7 +8,7 @@ i) When following the steps below please use a standard permission user unless o
 
 ## Building ANTLR
 
-Following are the build dependencies for installing ANTLR. Desired maven version is not available in SLES12/11, RHEL7/6 repository, so we shall build it from source
+Following are the build dependencies for installing ANTLR. Maven version 3.3.3 is not available in SLES12/11, RHEL7/6 repository, so we shall build it from source
 
 *		wget(RHEL 7, RHEL 6, SLES 12 and SLES 11)
 *		git (RHEL 7, RHEL 6) / git-core (SLES 12, SLES 11)
