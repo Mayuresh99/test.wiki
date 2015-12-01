@@ -8,33 +8,25 @@ i) When following the steps below please use a standard permission user unless o
 
 ## Building ANTLR
 
-Following are the build dependencies for installing ANTLR. Maven version 3.3.3 is not available in SLES12/11, RHEL7/6 repository, so we shall build it from source
-
-*		wget(RHEL 7, RHEL 6, SLES 12 and SLES 11)
-*		git (RHEL 7, RHEL 6) / git-core (SLES 12, SLES 11)
-*       java-1.7.1-ibm-devel(RHEL 7, RHEL 6 and SLES 12 ) / java-1_7_0-ibm-devel (SLES11)
-*       maven
-*		ant
-
 ### Obtain pre-built dependencies 
-Use the following commands to obtain dependencies
+1. Use the following commands to obtain dependencies
  
-RHEL7:
-```	
-	yum install -y wget git java-1.7.1-ibm-devel ant
-```
-RHEL6:
-```	
-	yum install -y wget git java-1.7.1-ibm-devel
-```
-SLES12:
-```	
-	zypper install -y wget git-core java-1.7.1-ibm-devel ant
-```	
-SLES11:
-```	
-	zypper install -y wget git-core java-1_7_0-ibm-devel 
-```		   
+	RHEL7:
+
+		yum install -y wget git java-1.7.1-ibm-devel ant
+
+	RHEL6:
+	
+		yum install -y wget git java-1.7.1-ibm-devel
+
+	SLES12:
+
+		zypper install -y wget git-core java-1.7.1-ibm-devel ant
+
+	SLES11:
+
+		zypper install -y wget git-core java-1_7_0-ibm-devel 
+	   
 ###  Set Environment variables
 
 1. Set JAVA_HOME and PATH
@@ -76,7 +68,7 @@ SLES11:
 		git checkout ANT_182
 		./build.sh
 		
-2. For RHEL 6 and SLES 11 set Environment Variables for Ant
+For RHEL 6 and SLES 11 set Environment Variables for Ant
 
 		export ANT_HOME=/ant/dist
 		export PATH=$PATH:$ANT_HOME/bin
