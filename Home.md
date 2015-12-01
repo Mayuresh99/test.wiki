@@ -1,13 +1,15 @@
-### Building ANTLR 4.5.1
+## Building ANTLR 4.5.1
 
-**ANTLR 4.5.1** has been successfully built and tested for Linux on z Systems. The following instructions can be used for RHEL 7/6 and SLES 12/11.
+**ANTLR 4.5.1** has been successfully built and tested for Linux on z Systems. The following instructions can be used for RHEL 7, RHEL 6, SLES 12 and SLES 11. More information on ANTLR is available at [ANTLR-website] and the source code can be downloaded from [ANTLR4-download].
 
-### Step 1: Install the Dependencies
+## Building ANTLR
+
+### Obtain pre-built dependencies 
 Following are the build dependencies for installing ANTLR. Maven is not available in SLES12/11, RHEL7/6 repository, so we shall build it from source
 
-*		wget(RHEL7/6, SLES12/11)
-*		git (RHEL7/6) / git-core (SLES12/11)
-*       java-1.7.1-ibm-devel(RHEL7/6, SLES12) / java-1_7_0-ibm-devel (SLES11)
+*		wget(RHEL 7, RHEL 6, SLES 12 and SLES 11)
+*		git (RHEL 7, RHEL 6) / git-core (SLES 12, SLES 11)
+*       java-1.7.1-ibm-devel(RHEL 7, RHEL 6 and SLES 12 ) / java-1_7_0-ibm-devel (SLES11)
 *       maven
 
 **Inter Dependency to build maven**
@@ -33,7 +35,7 @@ SLES11:
 ```	
 	zypper install -y wget git-core java-1_7_0-ibm-devel 
 ```		   
-### Step 2: Set Environment variables
+###  Set Environment variables
 
 1. Set JAVA_HOME and PATH
 
@@ -76,7 +78,7 @@ SLES11:
 		export ANT_HOME=/ant/dist
 		export PATH=$PATH:$ANT_HOME/bin
 
-### Step 3: Building Maven(Dependency) :
+### Dependency build -Maven 3.3.3
 Download  source from git and build maven: [Maven]
 		
 		cd /
@@ -105,32 +107,32 @@ Increase timeout and build maven
 
 Once build is complete you will could see a build successful message.
 
-### Step 4: Building ANTLR 4.5.1:
+### Product Build -ANTLR 4.5.1:
 
-Download source from git: [ANTLR]
+1. Download source from git: [ANTLR4-download]
                     
         cd /
 		
-Clone ANTLR4 repository for RHEL7 and SLES12/11
+2. Clone ANTLR4 repository for RHEL7 and SLES12/11
 
 		git clone --branch 4.5.1 https://github.com/antlr/antlr4.git
 		cd antlr4
 		
-Clone ANTLR4 repository for RHEL6
+3. Clone ANTLR4 repository for RHEL6
 
 		git clone https://github.com/antlr/antlr4.git
         cd antlr4
 		git checkout 4.5.1
 		
-Compile and install ANTLR using Maven
+4. Compile and install ANTLR using Maven
 
          mvn -Dgpg.skip=true -Duser.name="Your Username" -Dbootclasspath.compile=$JAVA_HOME/jre/lib/rt.jar -Djava6.home=$JAVA_HOME/jre install
 		
-Set CLASSPATH for ANTLR
+5. Set CLASSPATH for ANTLR
 
         export CLASSPATH=$CLASSPATH:/antlr4/tool/target/antlr4-4.5.1.jar
 
-### Verification:
+6. Verification:
 You can verify installation and check version by running
 
 		java org.antlr.v4.Tool 
@@ -145,6 +147,8 @@ You can verify installation and check version by running
 * BootClassPath may vary based on your rt.jar and other required Classes location, export the required classpath. You can export multiple classpaths with ':' separator
 
 ### References:
+http://www.antlr.org/ - The ANTLR website
 
 [Maven]:https://git-wip-us.apache.org/repos/asf/maven.git/
-[ANTLR]:https://github.com/antlr/antlr4.git
+[ANTLR4-download]:https://github.com/antlr/antlr4
+[ANTLR-website]:www.antlr.org
