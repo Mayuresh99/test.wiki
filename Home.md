@@ -17,7 +17,7 @@ Following are the build dependencies for installing ANTLR. Desired maven version
 *		ant
 
 ### Obtain pre-built dependencies 
-To install packages use yum install on RHEL 7 and RHEL 6 and zypper install on SLES 12 and SLES 11. For example:
+Use the following commands to obtain dependencies
  
 RHEL7:
 ```	
