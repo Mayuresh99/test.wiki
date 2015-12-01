@@ -68,7 +68,7 @@ SLES11:
         export PATH=$PATH:/$M2_HOME/bin
 
 ### Dependency build -Ant 1.8
-**For RHEL 6 and SLES 11 build ant 1.8 from source**
+1. For RHEL 6 and SLES 11 build ant 1.8 from source
 		
 		cd /
 		git clone https://github.com/apache/ant.git
@@ -76,34 +76,34 @@ SLES11:
 		git checkout ANT_182
 		./build.sh
 		
-**For RHEL 6 and SLES 11 set Environment Variables for Ant**
+2. For RHEL 6 and SLES 11 set Environment Variables for Ant
 
 		export ANT_HOME=/ant/dist
 		export PATH=$PATH:$ANT_HOME/bin
 
 ### Dependency build -Maven 3.3.3
-Download  source from git and build maven: [Maven]
+1. Download  source from git and build maven: [Maven]
 		
 		cd /
 		
-Clone maven 3.3.3 repository in RHEL 7 and SLES12/11
+2. Clone maven 3.3.3 repository in RHEL 7 and SLES12/11
 
 		git clone https://git-wip-us.apache.org/repos/asf/maven.git/ --branch maven-3.3.3
 		cd maven
 		
-Clone maven 3.3.3 repository in RHEL6
+3. Clone maven 3.3.3 repository in RHEL6
 
 		git clone https://git-wip-us.apache.org/repos/asf/maven.git
         cd maven
 		git checkout maven-3.3.3
 		
-Manually download failing maven dependency and copy it in the maven repository
+4. Manually download failing maven dependency and copy it in the maven repository
 
 		mkdir -p /root/.m2/repository/org/codehaus/plexus/plexus-container-default/1.5.5
 		wget https://repo1.maven.org/maven2/org/codehaus/plexus/plexus-container-default/1.5.5/plexus-container-default-1.5.5.jar
 		mv plexus-container-default-1.5.5.jar /root/.m2/repository/org/codehaus/plexus/plexus-container-default/1.5.5
 
-Increase timeout and build maven
+5. Increase timeout and build maven
 
 		sed -i 's/timeout="600000"/timeout="40000000"/' build.xml
         ant
