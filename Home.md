@@ -108,7 +108,7 @@ SLES11:
 		sed -i 's/timeout="600000"/timeout="40000000"/' build.xml
         ant
 
-Once build is complete you will could see a build successful message.
+Once build is complete you will see a build successful message.
 
 ### Product Build -ANTLR 4.5.1:
 
