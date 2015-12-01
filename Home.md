@@ -62,6 +62,8 @@ SLES11:
 		
 2. Set Maven Home and PATH
 
+    For RHEL 7, RHEL 6, SLES 12 and SLES 11
+
         export M2_HOME=/maven_build
         export PATH=$PATH:/$M2_HOME/bin
 
