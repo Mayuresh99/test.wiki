@@ -4,20 +4,16 @@
 
 ## Building ANTLR
 
-### Obtain pre-built dependencies 
-Following are the build dependencies for installing ANTLR. Maven is not available in SLES12/11, RHEL7/6 repository, so we shall build it from source
+Following are the build dependencies for installing ANTLR. Desired maven version is not available in SLES12/11, RHEL7/6 repository, so we shall build it from source
 
 *		wget(RHEL 7, RHEL 6, SLES 12 and SLES 11)
 *		git (RHEL 7, RHEL 6) / git-core (SLES 12, SLES 11)
 *       java-1.7.1-ibm-devel(RHEL 7, RHEL 6 and SLES 12 ) / java-1_7_0-ibm-devel (SLES11)
 *       maven
+*		ant
 
-**Inter Dependency to build maven**
-
-ANT is additional dependency to build maven
-*        ant
-
-To install packages use yum install on RHEL7/6 and zypper install on SLES12/11. For example:
+### Obtain pre-built dependencies 
+To install packages use yum install on RHEL 7 and RHEL 6 and zypper install on SLES 12 and SLES 11. For example:
  
 RHEL7:
 ```	
@@ -65,6 +61,7 @@ SLES11:
         export M2_HOME=/maven_build
         export PATH=$PATH:/$M2_HOME/bin
 
+### Dependency build -Ant 1.8
 **For RHEL 6 and SLES 11 build ant 1.8 from source**
 		
 		cd /
@@ -151,4 +148,4 @@ http://www.antlr.org/ - The ANTLR website
 
 [Maven]:https://git-wip-us.apache.org/repos/asf/maven.git/
 [ANTLR4-download]:https://github.com/antlr/antlr4
-[ANTLR-website]:www.antlr.org
+[ANTLR-website]:http://www.antlr.org
