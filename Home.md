@@ -2,6 +2,10 @@
 
 **ANTLR 4.5.1** has been successfully built and tested for Linux on z Systems. The following instructions can be used for RHEL 7, RHEL 6, SLES 12 and SLES 11. More information on ANTLR is available at [ANTLR-website] and the source code can be downloaded from [ANTLR4-download].
 
+##### General Notes:
+
+i) When following the steps below please use a standard permission user unless otherwise specified.
+
 ## Building ANTLR
 
 Following are the build dependencies for installing ANTLR. Desired maven version is not available in SLES12/11, RHEL7/6 repository, so we shall build it from source
