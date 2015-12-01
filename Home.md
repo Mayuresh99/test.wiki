@@ -2,14 +2,13 @@
 
 **ANTLR 4.5.1** has been successfully built and tested for Linux on z Systems. The following instructions can be used for RHEL 7, RHEL 6, SLES 12 and SLES 11. More information on ANTLR is available at [ANTLR-website] and the source code can be downloaded from [ANTLR4-download].
 
-##### General Notes:
-
-i) When following the steps below please use a standard permission user unless otherwise specified.
+#### _**General Note:**_
+_When following the steps below please use a standard permission user unless otherwise specified._
 
 ## Building ANTLR
 
 ### Obtain pre-built dependencies 
-1. Use the following commands to obtain dependencies
+Use the following commands to obtain dependencies
  
 	RHEL7:
 
@@ -27,7 +26,7 @@ i) When following the steps below please use a standard permission user unless o
 
 		zypper install -y wget git-core java-1_7_0-ibm-devel 
 	   
-###  Set Environment variables
+###  Set Environment Variables
 
 1. Set JAVA_HOME and PATH
 
@@ -43,7 +42,7 @@ i) When following the steps below please use a standard permission user unless o
 		
     SLES12:
 
-        exportJAVA_HOME=/usr/lib64/jvm/java-1.7.1-ibm-1.7.1
+        export JAVA_HOME=/usr/lib64/jvm/java-1.7.1-ibm-1.7.1
         export PATH=$PATH:$JAVA_HOME/bin
 		
     SLES11:
@@ -59,8 +58,8 @@ i) When following the steps below please use a standard permission user unless o
         export M2_HOME=/maven_build
         export PATH=$PATH:/$M2_HOME/bin
 
-### Dependency build -Ant 1.8
-1. For RHEL 6 and SLES 11 build ant 1.8 from source
+### Dependency build - Ant 1.8
+For RHEL 6 and SLES 11 build Ant 1.8 from source
 		
 		cd /
 		git clone https://github.com/apache/ant.git
@@ -73,61 +72,63 @@ For RHEL 6 and SLES 11 set Environment Variables for Ant
 		export ANT_HOME=/ant/dist
 		export PATH=$PATH:$ANT_HOME/bin
 
-### Dependency build -Maven 3.3.3
-1. Download  source from git and build maven: [Maven]
+### Dependency build - Maven 3.3.3
+1. Download  source from git and build Maven: [Maven]
 		
+    * For RHEL 7 and SLES12/11
+		```
 		cd /
-		
-2. Clone maven 3.3.3 repository in RHEL 7 and SLES12/11
-
 		git clone https://git-wip-us.apache.org/repos/asf/maven.git/ --branch maven-3.3.3
 		cd maven
-		
-3. Clone maven 3.3.3 repository in RHEL6
-
+		```	
+	
+    * For RHEL6
+		```
+		cd /
 		git clone https://git-wip-us.apache.org/repos/asf/maven.git
-        cd maven
+		cd maven
 		git checkout maven-3.3.3
-		
-4. Manually download failing maven dependency and copy it in the maven repository
+		```		
+2. Manually download failing Maven dependency and copy it in the Maven repository
 
 		mkdir -p /root/.m2/repository/org/codehaus/plexus/plexus-container-default/1.5.5
 		wget https://repo1.maven.org/maven2/org/codehaus/plexus/plexus-container-default/1.5.5/plexus-container-default-1.5.5.jar
 		mv plexus-container-default-1.5.5.jar /root/.m2/repository/org/codehaus/plexus/plexus-container-default/1.5.5
 
-5. Increase timeout and build maven
+3. Increase timeout and build Maven
 
 		sed -i 's/timeout="600000"/timeout="40000000"/' build.xml
         ant
 
 Once build is complete you will see a build successful message.
 
-### Product Build -ANTLR 4.5.1:
+### Product Build - ANTLR 4.5.1:
 
 1. Download source from git: [ANTLR4-download]
-                    
-        cd /
 		
-2. Clone ANTLR4 repository for RHEL7 and SLES12/11
-
+    * For RHEL 7 and SLES12/11
+		```
+		cd /
 		git clone --branch 4.5.1 https://github.com/antlr/antlr4.git
 		cd antlr4
+		```
 		
-3. Clone ANTLR4 repository for RHEL6
-
+    * For RHEL 6 
+		```
 		git clone https://github.com/antlr/antlr4.git
-        cd antlr4
+                cd antlr4
 		git checkout 4.5.1
+		```
 		
-4. Compile and install ANTLR using Maven
+2. Compile and install ANTLR using Maven
 
          mvn -Dgpg.skip=true -Duser.name="Your Username" -Dbootclasspath.compile=$JAVA_HOME/jre/lib/rt.jar -Djava6.home=$JAVA_HOME/jre install
 		
-5. Set CLASSPATH for ANTLR
+3. Set CLASSPATH for ANTLR
 
         export CLASSPATH=$CLASSPATH:/antlr4/tool/target/antlr4-4.5.1.jar
 
-6. Verification:
+4. Verification:
 You can verify installation and check version by running
 
 		java org.antlr.v4.Tool 
@@ -142,8 +143,6 @@ You can verify installation and check version by running
 * BootClassPath may vary based on your rt.jar and other required Classes location, export the required classpath. You can export multiple classpaths with ':' separator
 
 ### References:
-http://www.antlr.org/ - The ANTLR website
-
-[Maven]:https://git-wip-us.apache.org/repos/asf/maven.git/
-[ANTLR4-download]:https://github.com/antlr/antlr4
-[ANTLR-website]:http://www.antlr.org
+[ANTLR](http://www.antlr.org)
+[Maven](https://git-wip-us.apache.org/repos/asf/maven.git)
+[ANTLR4-download](https://github.com/antlr/antlr4)
