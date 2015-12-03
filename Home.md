@@ -1,134 +1,82 @@
-## Building ANTLR 4.5.1
+## Building AntLR 4.5.1
 
-**ANTLR 4.5.1** has been successfully built and tested for Linux on z Systems. The following instructions can be used for RHEL 7, RHEL 6, SLES 12 and SLES 11. More information on ANTLR is available at [ANTLR-website] and the source code can be downloaded from [ANTLR4-download].
+**ANTLR 4.5.1** has been successfully built and tested for Linux on z Systems. The following instructions can be used for RHEL 7, RHEL 6, SLES 12 and SLES 11. More information on ANTLR is available at [ANTLR-website](http://www.antlr.org) and the source code can be downloaded from [ANTLR4-download](https://github.com/antlr/antlr4).
 
-#### _**General Note:**_
-_When following the steps below please use a standard permission user unless otherwise specified._
+#### _**General Notes:**_
+i) When following the steps below please use a standard permission user unless otherwise specified.
+
+ii) A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it
 
 ## Building ANTLR
 
 ### Obtain pre-built dependencies 
 Use the following commands to obtain dependencies
  
-	RHEL7:
+ RHEL 7.1
+ 
+` yum install -y wget git java-1.7.1-ibm-devel ant`
 
-		yum install -y wget git java-1.7.1-ibm-devel ant
-
-	RHEL6:
+ RHEL 6.6
 	
-		yum install -y wget git java-1.7.1-ibm-devel
+` yum install -y wget git java-1.7.1-ibm-devel`
 
-	SLES12:
+ SLES 12
 
-		zypper install -y wget git-core java-1.7.1-ibm-devel ant
+` zypper install -y wget git-core java-1.7.1-ibm-devel ant`
 
-	SLES11:
+ SLES 11
 
-		zypper install -y wget git-core java-1_7_0-ibm-devel 
+` zypper install -y wget git-core java-1_7_0-ibm-devel `
 	   
-###  Set Environment Variables
+	   
+### Dependency build - Maven 3.3.9
+This recipe uses Maven (version >= 3.3.3) to build ANTLR so it is first necessary to build Maven. Full instructions can be found at [Building-Maven](https://github.com/linux-on-ibm-z/docs/wiki/Building-Maven).
 
-1. Set JAVA_HOME and PATH
+### Product Build - ANTLR 4.5.1
+1. Set Environment Variables
 
-    RHEL7:
+    * Set JAVA_HOME and PATH
 
-        export JAVA_HOME=/usr/lib/jvm/java
-        export PATH=$PATH:$JAVA_HOME/bin
-		
-    RHEL6:
-
-        export JAVA_HOME=/usr/lib/jvm/java
-        export PATH=$PATH:$JAVA_HOME/bin
-		
-    SLES12:
-
-        export JAVA_HOME=/usr/lib64/jvm/java
-        export PATH=$PATH:$JAVA_HOME/bin
-		
-    SLES11:
-
-        export JAVA_HOME=/usr/lib64/jvm/java
-        export PATH=$PATH:$JAVA_HOME/bin
-
-		
-2. Set Maven Home and PATH
-
-    For RHEL 7, RHEL 6, SLES 12 and SLES 11
-
-        export M2_HOME=/maven_build
-        export PATH=$PATH:/$M2_HOME/bin
-
-### Dependency build - Ant 1.8
-For RHEL 6 and SLES 11 build Ant 1.8 from source
-		
-		cd /
-		git clone https://github.com/apache/ant.git
-		cd ant
-		git checkout ANT_182
-		./build.sh
-		
-For RHEL 6 and SLES 11 set Environment Variables for Ant
-
-		export ANT_HOME=/ant/dist
-		export PATH=$PATH:$ANT_HOME/bin
-
-### Dependency build - Maven 3.3.3
-1. Download  source from git and build Maven: [Maven]
-		
-    * For RHEL 7 and SLES12/11
+        * RHEL 7.1
 		```
-		cd /
-		git clone https://git-wip-us.apache.org/repos/asf/maven.git/ --branch maven-3.3.3
-		cd maven
-		```	
-	
-    * For RHEL6
-		```
-		cd /
-		git clone https://git-wip-us.apache.org/repos/asf/maven.git
-		cd maven
-		git checkout maven-3.3.3
+                export JAVA_HOME=/usr/lib/jvm/java
+                export PATH=$PATH:$JAVA_HOME/bin
 		```		
-2. Manually download failing Maven dependency and copy it in the Maven repository
-
-		mkdir -p /root/.m2/repository/org/codehaus/plexus/plexus-container-default/1.5.5
-		wget https://repo1.maven.org/maven2/org/codehaus/plexus/plexus-container-default/1.5.5/plexus-container-default-1.5.5.jar
-		mv plexus-container-default-1.5.5.jar /root/.m2/repository/org/codehaus/plexus/plexus-container-default/1.5.5
-
-3. Increase timeout and build Maven
-
-		sed -i 's/timeout="600000"/timeout="40000000"/' build.xml
-        ant
-
-Once build is complete you will see a build successful message.
-
-### Product Build - ANTLR 4.5.1:
-
-1. Download source from git: [ANTLR4-download]
-		
-    * For RHEL 7 and SLES12/11
+        * RHEL 6.1
 		```
-		cd /
-		git clone --branch 4.5.1 https://github.com/antlr/antlr4.git
-		cd antlr4
+                export JAVA_HOME=/usr/lib/jvm/java
+                export PATH=$PATH:$JAVA_HOME/bin
+		```		
+        * SLES 12
 		```
-		
-    * For RHEL 6 
+                export JAVA_HOME=/usr/lib64/jvm/java
+                export PATH=$PATH:$JAVA_HOME/bin
 		```
+        * SLES 11
+		```
+                export JAVA_HOME=/usr/lib64/jvm/java
+                export PATH=$PATH:$JAVA_HOME/bin
+		```
+
+
+2. Download the ANTLR source code
+
+
+		cd /<source_root>/
 		git clone https://github.com/antlr/antlr4.git
                 cd antlr4
 		git checkout 4.5.1
-		```
+
 		
-2. Compile and install ANTLR using Maven
+3. Compile and install ANTLR using Maven
 
          mvn -Dgpg.skip=true -Duser.name="Your Username" -Dbootclasspath.compile=$JAVA_HOME/jre/lib/rt.jar -Djava6.home=$JAVA_HOME/jre install
 		
-3. Set CLASSPATH for ANTLR
+4. Set CLASSPATH for ANTLR
 
-        export CLASSPATH=$CLASSPATH:/antlr4/tool/target/antlr4-4.5.1.jar
+        export CLASSPATH=$CLASSPATH:/<source_root>/antlr4/tool/target/antlr4-4.5.1.jar
 
-4. Verification:
+5. Verify the build
 You can verify installation and check version by running
 
 		java org.antlr.v4.Tool 
@@ -146,3 +94,8 @@ You can verify installation and check version by running
 [ANTLR](http://www.antlr.org)
 [Maven](https://git-wip-us.apache.org/repos/asf/maven.git)
 [ANTLR4-download](https://github.com/antlr/antlr4)
+
+
+> 	The information provided in this article is accurate at the time of writing, but on-going development in the 
+> 	open-source projects involved may make the information incorrect or obsolete. Please contact us on [developerWorks](https://www.ibm.com/developerworks/community/groups/community/lozopensource)
+> 	if you have any questions or feedback.
