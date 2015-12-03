@@ -37,22 +37,13 @@ This recipe uses Maven (version >= 3.3.3) to build ANTLR so it is first necessar
 
     * Set JAVA_HOME and PATH
 
-        * RHEL 7.1
+        * RHEL 7.1 and RHEL 6.6
 		```
                 export JAVA_HOME=/usr/lib/jvm/java
                 export PATH=$PATH:$JAVA_HOME/bin
 		```		
-        * RHEL 6.1
-		```
-                export JAVA_HOME=/usr/lib/jvm/java
-                export PATH=$PATH:$JAVA_HOME/bin
-		```		
-        * SLES 12
-		```
-                export JAVA_HOME=/usr/lib64/jvm/java
-                export PATH=$PATH:$JAVA_HOME/bin
-		```
-        * SLES 11
+
+        * SLES 12 and SLES 11
 		```
                 export JAVA_HOME=/usr/lib64/jvm/java
                 export PATH=$PATH:$JAVA_HOME/bin
