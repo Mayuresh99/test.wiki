@@ -42,12 +42,12 @@ Use the following commands to obtain dependencies
 		
     SLES12:
 
-        export JAVA_HOME=/usr/lib64/jvm/java-1.7.1-ibm-1.7.1
+        export JAVA_HOME=/usr/lib64/jvm/java
         export PATH=$PATH:$JAVA_HOME/bin
 		
     SLES11:
 
-        export JAVA_HOME=/usr/lib64/jvm/java-1.7.0-ibm-1.7.0
+        export JAVA_HOME=/usr/lib64/jvm/java
         export PATH=$PATH:$JAVA_HOME/bin
 
 		
