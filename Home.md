@@ -32,12 +32,12 @@ Use the following commands to obtain dependencies
 
     RHEL7:
 
-        export JAVA_HOME=/usr/lib/jvm/java-1.7.1-ibm-1.7.1.3.10-1jpp.1.el7_1.s390x
+        export JAVA_HOME=/usr/lib/jvm/java
         export PATH=$PATH:$JAVA_HOME/bin
 		
     RHEL6:
 
-        export JAVA_HOME=/usr/lib/jvm/java-1.7.1-ibm-1.7.1.3.10.s390x
+        export JAVA_HOME=/usr/lib/jvm/java
         export PATH=$PATH:$JAVA_HOME/bin
 		
     SLES12:
