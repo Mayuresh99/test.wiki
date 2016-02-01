@@ -12,7 +12,7 @@ _ii) A directory `/<source_root>/` will be referred to in these instructions, th
 
       (RHEL 7.1)
      ```
-    sudo yum install -y git  gcc-c++ make java-1.8.0-openjdk-devel java-1.8.0-openjdk java-1.8.0-openjdk-headless graphviz maven rpm wget tar git unzip bzip2
+     sudo yum install -y git  gcc-c++ make java-1.8.0-openjdk-devel java-1.8.0-openjdk java-1.8.0-openjdk-headless graphviz maven rpm wget tar git unzip bzip2
      ```
 	  (SLES 12)
 	 ```
@@ -22,12 +22,12 @@ _ii) A directory `/<source_root>/` will be referred to in these instructions, th
  2. Download and Install Nodejs
  
 	 ```
-	cd <src_dir> 
-	git clone https://github.com/andrewlow/node.git
-	cd node/
-	./configure
-	make 
-	sudo make install
+	 cd <src_dir> 
+	 git clone https://github.com/andrewlow/node.git
+	 cd node/
+	 ./configure
+	 make 
+	 sudo make install
 	 ```
 	
  3. Install grunt-cli (Only for SLES 12)
@@ -46,8 +46,8 @@ _ii) A directory `/<source_root>/` will be referred to in these instructions, th
  
 	  (RHEL  7.1)
 	 ```
-	export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk
-	export MAVEN_OPTS="-Xmx512m -XX:MaxPermSize=128m"
+	 export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk
+	 export MAVEN_OPTS="-Xmx512m -XX:MaxPermSize=128m"
 	 ```
 	 
 	  (SLES 12)
