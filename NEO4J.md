@@ -12,7 +12,7 @@ _ii) A directory `/<source_root>/` will be referred to in these instructions, th
 
       (RHEL 7.1)
      ```
-     sudo yum install -y git  gcc-c++ make java-1.8.0-openjdk-devel java-1.8.0-openjdk java-1.8.0-openjdk-headless graphviz maven rpm wget tar git unzip bzip2
+     sudo yum install -y git gcc-c++ make java-1.8.0-openjdk-devel java-1.8.0-openjdk java-1.8.0-openjdk-headless graphviz maven rpm wget tar git unzip bzip2
      ```
 	  (SLES 12)
 	 ```
@@ -36,6 +36,7 @@ _ii) A directory `/<source_root>/` will be referred to in these instructions, th
 	 sudo npm install -g grunt-cli
 	 ```
  4. Download maven binary executable (Only for SLES 12)
+ 
 	 ```
 	 cd <src_dir> 
 	 wget http://www.us.apache.org/dist/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
@@ -80,7 +81,9 @@ _ii) A directory `/<source_root>/` will be referred to in these instructions, th
 	```
 	  (Only for SLES 12)
 	 ```
-	 sed -i '488i @Ignore'  /neo4j-2.3community/kernel/src/test/java/org/neo4j/helpers/HostnamePortTest.java
+	 sed -i '26i import org.junit.Ignore;'  /neo4j-2.3/community/kernel/src/test/java/org/neo4j/helpers/HostnamePortTest.java
+	 sed -i '488i @Ignore'  /neo4j-2.3/community/kernel/src/test/java/org/neo4j/helpers/HostnamePortTest.java
+	 
 	 ```
 	```
 	 mvn clean install -DskipBrowser
