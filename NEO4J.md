@@ -67,7 +67,9 @@ _ii) A directory `/<source_root>/` will be referred to in these instructions, th
 	 ```
 
  7.	Build the source code with test cases
-
+	
+	  Fix timeouts 
+	  
  	  (RHEL  7.1 & SLES12)
 	```
 	 cd <src_dir>/neo4j-2.3
@@ -85,6 +87,7 @@ _ii) A directory `/<source_root>/` will be referred to in these instructions, th
 	 sed -i '488i @Ignore'  /neo4j-2.3/community/kernel/src/test/java/org/neo4j/helpers/HostnamePortTest.java
 	 
 	 ```
+	 Build Neo4j
 	```
 	 mvn clean install -DskipBrowser
 	```
