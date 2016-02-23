@@ -42,9 +42,9 @@ _ii) A directory `/<source_root>/` will be referred to in these instructions, th
 	 zypper rm -y make
 	 ```
 	 
-	 
+ 5.	Install openJDK 1.8
 	 ```
-     Refer open Jdk 1.8 recipe to install open jdk 1.8 on sles12
+    Refer open Jdk 1.8 recipe to install open jdk 1.8 on sles12
      ```
 	 
  6. Download maven binary executable (Only for SLES 12)
