@@ -11,25 +11,25 @@ The following build instructions are not necessary if you only want to use pre-b
 
     (RHEL 6)
 	
-        yum install -y automake which autoconf  libtool pkgconfig gcc-c++ libstdc++-static \
+        sudo yum install automake which autoconf  libtool pkgconfig gcc-c++ libstdc++-static \
 					java-1.7.1-ibm java-1.7.1-ibm-devel git wget tar make  patch
 					
     (RHEL 7)
 
-		yum install -y automake autoconf libtool pkgconfig gcc-c++ libstdc++-static \
+		sudo yum install automake which autoconf libtool pkgconfig gcc-c++ libstdc++-static \
                     java-1.7.1-ibm java-1.7.1-ibm-devel git wget tar make patch
 
     (SLES 11 SP3)
 
-		zypper install -y automake autoconf libtool pkg-config gcc-c++ \
-                    java-1_7_0-ibm java-1_7_0-ibm-devel git-core wget tar make patch
+		sudo zypper install automake  autoconf libtool pkg-config gcc-c++ \
+                    java-1_7_0-ibm java-1_7_0-ibm-devel-1.7.0_sr9.10-9.1.s390x git-core wget tar make patch
 
     (SLES 12)
 
-		zypper install -y automake autoconf libtool pkg-config gcc-c++ \
+		sudo zypper install automake autoconf libtool pkg-config gcc-c++ \
                     java-1_7_1-ibm java-1_7_1-ibm-devel git-core wget tar make patch
 
-   On RHEL 7, you will need the RHEL Optional and Supplementary repositories set up in order to install the libstdc++-static and IBM JDK packages. See this article for more information: [[Adding RHEL Optional and Supplementary Repositories]].
+   On RHEL 7, you will need the RHEL Optional and Supplementary repositories set up in order to install the libstdc++-static and IBM JDK packages. See this article for more information: [[Adding RHEL Optional and Supplementary Repositories]](https://github.com/linux-on-ibm-z/docs/wiki/Adding-RHEL-Optional-and-Supplementary-Repositories).
 
 2. Check out the Snappy-Java source code:
 
@@ -63,10 +63,10 @@ The following build instructions are not necessary if you only want to use pre-b
         libc.so.6 => /lib64/libc.so.6 (0x000003fffd2f6000)
         libgcc_s.so.1 => /lib/ld64.so.1 (0x000002aacc10d000)
  
-   Incase of SLES11 another library will be linked:
+   Incase of RHEL6 and SLES11 another library will be linked:
     
 		libgcc_s.so.1 => /lib64/libgcc_s.so.1 (0x000003fffcf21000)
 
-6. The resulting JAR file can be found under snappy-java/target/ as snappy-java-1.1.2.2-SNAPSHOT.jar. It actually includes not only the native libraries for Linux on z Systems, but also for other platforms as well (e.g. Linux on x86, Windows, etc.).
+6. The resulting JAR file can be found under snappy-java/target/ as snappy-java-1.1.2.1-SNAPSHOT.jar. It actually includes not only the native libraries for Linux on z Systems, but also for other platforms as well (e.g. Linux on x86, Windows, etc.).
 
 7. Rename the JAR file to snappy-java-1.1.2.jar, and add it to the class path of any Java project that uses the snappy compression engine (e.g. Cassandra). It works as a drop-in replacement for any copy of Snappy-Java that comes with the Java project.
