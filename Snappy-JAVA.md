@@ -47,7 +47,7 @@ The following build instructions are not necessary if you only want to use pre-b
 4. Issue this command to checkout the source code for Snappy, build the C++ code as well as the Java classes, and use Scala SBT to package the binaries into a JAR file:
 
         make IBM_JDK_7=1 USE_GIT=1 GIT_SNAPPY_BRANCH=master \
-             GIT_REPO_URL=https://github.com/google/snappy.git test
+             GIT_REPO_URL=https://github.com/google/snappy.git
 
    If this `make` command fails for any reason and you need to restart, issue `make clean` first. Otherwise the build will try to continue with an incomplete source tree and it will keep failing.
 
