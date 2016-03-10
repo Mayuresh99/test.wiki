@@ -72,17 +72,20 @@ _ii) A directory `/<source_root>/` will be referred to in these instructions, th
  10. General Notes
 	
 	 Some of the test cases might fail due to time-out. In such a case you will have to increase the timeout for that particular test case in the source code. See the build logs to determine the failed testcase and the source file.
+	 
 	 For e.g
+	 
+	 ```
 		At Line 465 change SEMI_LONG_TIMEOUT_MILLIS to LONG_TIMEOUT_MILLIS in file <source_root>/neo4j2.3/community/io/src/test/java/org/neo4j/io/pagecache/PageCacheTest.java
 		At Line 533 change SHORT_TIMEOUT_MILLIS to LONG_TIMEOUT_MILLIS in file <source_root>/neo4j2.3/community/io/src/test/java/org/neo4j/io/pagecache/PageCacheTest.java
-	 
+	 ```
  11. Ignore 2 test cases of Graph kernel Database module:
 		
 	```
-	sed -i '26i import org.junit.Ignore;'  community/kernel/src/test/java/org/neo4j/helpers/HostnamePortTest.java
-	sed -i '488i @Ignore'  community/kernel/src/test/java/org/neo4j/helpers/HostnamePortTest.java
-	sed -i '50i @Ignore'  community/kernel/src/test/java/org/neo4j/qa/tooling/DumpProcessInformationTest.java
-	sed -i '22i import org.junit.Ignore;'  community/kernel/src/test/java/org/neo4j/qa/tooling/DumpProcessInformationTest.java
+	 sed -i '26i import org.junit.Ignore;'  community/kernel/src/test/java/org/neo4j/helpers/HostnamePortTest.java
+	 sed -i '488i @Ignore'  community/kernel/src/test/java/org/neo4j/helpers/HostnamePortTest.java
+	 sed -i '50i @Ignore'  community/kernel/src/test/java/org/neo4j/qa/tooling/DumpProcessInformationTest.java
+	 sed -i '22i import org.junit.Ignore;'  community/kernel/src/test/java/org/neo4j/qa/tooling/DumpProcessInformationTest.java
 	```
 
 	 
@@ -101,3 +104,7 @@ _ii) A directory `/<source_root>/` will be referred to in these instructions, th
 	mvn clean compile exec:java
 	```
 	**NOTE:** *After running the above command Neo4j would be running on `localhost:7474`.*
+
+	
+
+	 
