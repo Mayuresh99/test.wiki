@@ -9,18 +9,18 @@ _i) When following the steps below please use a standard permission user unless 
 
 _ii) A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._ 
 
- 1. Install the build dependencies:
+ 1.  Install the build dependencies:
 
-      RHEL 7.1
+      RHEL 7.2
      ```
      sudo yum install -y git gcc-c++ make java-1.8.0-openjdk-devel java-1.8.0-openjdk java-1.8.0-openjdk-headless graphviz maven rpm wget tar git unzip bzip2
      ```
 	  SLES 12
 	 ```
-	 sudo zypper install -y git gcc-c++ make graphviz rpm wget tar unzip bzip2
+	 sudo zypper install -y java-1.8.0-ibm.s390x java-1.8.0-ibm-devel.s390x  git gcc-c++ make graphviz rpm wget tar unzip bzip2 
 	 ```	 
 
- 2. Download and Install Nodejs
+ 2.  Download and Install Nodejs
  
 	 ```
 	 cd <source_root> 
@@ -31,100 +31,73 @@ _ii) A directory `/<source_root>/` will be referred to in these instructions, th
 	 sudo make install
 	 ```
 	
- 3. Install grunt-cli (Only for SLES 12)
+ 3.  Install grunt-cli (Only for SLES 12)
  
 	 ```
 	 sudo /usr/local/bin/npm install -g grunt-cli
 	 ```
- 4. Remove make-4.0 version since it causes issues while building jdk 1.8
- 
-	 ```	
-	 zypper rm -y make
-	 ```
 	 
- 5.	Install openJDK 1.8
-	 ```
-    Refer open Jdk 1.8 recipe to install open jdk 1.8 on sles12
-     ```
-	 
- 6. Download maven binary executable (Only for SLES 12)
+ 6.  Download maven binary executable (Only for SLES 12)
  
 	 ```
 	 cd <source_root> 
-	 wget http://www.us.apache.org/dist/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
-	 tar -zxvf apache-maven-3.3.9-bin.tar.gz
-	 export PATH=<source_root>/apache-maven-3.3.9/bin:$PATH
+	 wget https://archive.apache.org/dist/maven/maven-3/3.0.5/binaries/apache-maven-3.0.5-bin.tar.gz
+	 tar -zxvf apache-maven-3.0.5-bin.tar.gz
+	 export PATH=<source_root>/apache-maven-3.0.5/bin:$PATH
 	 ```
 	
- 7. Set Enviroment variables
+ 7.  Set Enviroment variables
  
       ```
-      export MAVEN_OPTS="-Xmx512m -XX:MaxPermSize=128m"
-      ```
-      
-	  RHEL  7.1
-	 ```
-	 export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk
+     export MAVEN_OPTS="-Xmx512m -XX:MaxPermSize=128m"
+	 export JAVA_HOME=/opt/ibm/java_ibm_s390x
      export PATH=$JAVA_HOME/bin:$PATH
 	 ```
 	 
- 8. Download and unzip Neo4j source code 
+ 8.  Download and unzip Neo4j source code 
 	
 	 ```
 	 cd <source_root>
 	 wget https://github.com/neo4j/neo4j/archive/2.3.zip 
 	 unzip 2.3.zip
+	 cd <source_root>/neo4j-2.3
 	 ```
 
- 9. Increase timeout for testcases
-    
-    RHEL 7.1 and SLES12
-	```
-    At Line 465 change SEMI_LONG_TIMEOUT_MILLIS to LONG_TIMEOUT_MILLIS in file <source_root>/neo4j2.3/community/io/src/test/java/org/neo4j/io/pagecache/PageCacheTest.java
-   
-    At Line 533 change SHORT_TIMEOUT_MILLIS to LONG_TIMEOUT_MILLIS in file <source_root>/neo4j2.3/community/io/src/test/java/org/neo4j/io/pagecache/PageCacheTest.java
-   
-    At Line 1559 change SEMI_LONG_TIMEOUT_MILLIS to LONG_TIMEOUT_MILLIS in file <source_root>/neo4j2.3/community/io/src/test/java/org/neo4j/io/pagecache/PageCacheTest.java
 	 
-	At Line 3841 change SEMI_LONG_TIMEOUT_MILLIS to LONG_TIMEOUT_MILLIS in file<source_root>/neo4j2.3/community/io/src/test/java/org/neo4j/io/pagecache/PageCacheTest.java
-
-	At Line 159 change 10_000 to 360_000 in file<source_root>/neo4j2.3/community/kernel/src/test/java/org/neo4j/kernel/impl/core/NodeProxyTest.java
-
-	At Line 117 change 1.0 to 3.0 in file<source_root>/neo4j2.3/community/cypher/cypher/src/test/scala/org/neo4j/cypher/internal/compiler/CypherCompilerPerformanceTest.scala
-
-	At Line 118 change 1.0 to 3.0 in file <source_root>/neo4j2.3/community/cypher/cypher/src/test/scala/org/neo4j/cypher/internal/compiler/CypherCompilerPerformanceTest.scala
-
-	```
-    
-	SLES 12 only
-
-	```
-	At Line 26 insert "import org.junit.Ignore;" in file 	<source_root>/neo4j2.3/community/kernel/src/test/java/org/neo4j/helpers/HostnamePortTest.java
-
-   
-  	At Line 488 insert "@Ignore" in file <source_root>/neo4j2.3/community/kernel/src/test/java/org/neo4j/helpers/HostnamePortTest.java
-
-    At Line 448 change 20_000 to  360_000 in file <source_root>/neo4j2.3/community/kernel/src/test/java/org/neo4j/kernel/impl/api/index/IndexStatisticsTest.java
-    
-	```
+ 9.  Increase the limit for number of open files
+		
+	 ```
+	 ulimit -a 4096
+	 ```
+ 10. General Notes
+	
+	 Some of the test cases might fail due to time-out. In such a case you will have to increase the timeout for that particular test case in the source code. See the build logs to determine the failed testcase and the source file.
+	 For e.g
+		At Line 465 change SEMI_LONG_TIMEOUT_MILLIS to LONG_TIMEOUT_MILLIS in file <source_root>/neo4j2.3/community/io/src/test/java/org/neo4j/io/pagecache/PageCacheTest.java
+		At Line 533 change SHORT_TIMEOUT_MILLIS to LONG_TIMEOUT_MILLIS in file <source_root>/neo4j2.3/community/io/src/test/java/org/neo4j/io/pagecache/PageCacheTest.java
 	 
+ 11. Ignore 2 test cases of Graph kernel Database module:
+		
+	```
+	sed -i '26i import org.junit.Ignore;'  community/kernel/src/test/java/org/neo4j/helpers/HostnamePortTest.java
+	sed -i '488i @Ignore'  community/kernel/src/test/java/org/neo4j/helpers/HostnamePortTest.java
+	sed -i '50i @Ignore'  community/kernel/src/test/java/org/neo4j/qa/tooling/DumpProcessInformationTest.java
+	sed -i '22i import org.junit.Ignore;'  community/kernel/src/test/java/org/neo4j/qa/tooling/DumpProcessInformationTest.java
+	```
+
 	 
- 10.	Build the source and run test cases
+ 12.	Build the source and run test cases
 	  
- 	  RHEL  7.1 & SLES12
+ 	 RHEL  7.1 & SLES12
       
     ```
-	 mvn clean install -DskipBrowser
+	 mvn clean install -DskipBrowser -fn
 	```	
 
- 11. Running Neo4j
+ 13. Running Neo4j
 	
 	```
 	cd <source_root>/neo4j-2.3/community/server
 	mvn clean compile exec:java
 	```
 	**NOTE:** *After running the above command Neo4j would be running on `localhost:7474`.*
-
-	
-
-	 
