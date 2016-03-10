@@ -69,7 +69,7 @@ _ii) A directory `/<source_root>/` will be referred to in these instructions, th
 	 ```
 	 ulimit -a 4096
 	 ```
- 10. General Notes
+ 10. **General Notes**
 	
 	 Some of the test cases might fail due to time-out. In such a case you will have to increase the timeout for that particular test case in the source code. See the build logs to determine the failed testcase and the source file.
 	 
