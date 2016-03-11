@@ -37,7 +37,7 @@ _ii) A directory `/<source_root>/` will be referred to in these instructions, th
 	 sudo /usr/local/bin/npm install -g grunt-cli
 	 ```
 	 
- 6.  Download maven binary executable (Only for SLES 12)
+ 4.  Download maven binary executable (Only for SLES 12)
  
 	 ```
 	 cd <source_root> 
@@ -46,13 +46,13 @@ _ii) A directory `/<source_root>/` will be referred to in these instructions, th
 	 export PATH=<source_root>/apache-maven-3.0.5/bin:$PATH
 	 ```
 	
- 7.  Set Enviroment variables
+ 5.  Set Enviroment variables
  
       ```
      export MAVEN_OPTS="-Xmx512m -XX:MaxPermSize=128m"
 	 ```
 	 
- 8.  Download and unzip Neo4j source code 
+ 6.  Download and unzip Neo4j source code 
 	
 	 ```
 	 cd <source_root>
@@ -61,7 +61,7 @@ _ii) A directory `/<source_root>/` will be referred to in these instructions, th
 	 cd <source_root>/neo4j-2.3
 	 ```
 
- 11. Increase timeout for testcases that fail persistently:
+ 7. Increase timeout for testcases that fail persistently:
 		
 	```
 	 sed -i -e '142s/10000/100000/' community/primitive-collections/src/test/java/org/neo4j/concurrent/AsyncEventsTest.java
@@ -73,9 +73,8 @@ _ii) A directory `/<source_root>/` will be referred to in these instructions, th
 	```
 
 	 
- 12.	Build the source and run test cases
+ 8.	Build the source
 	  
- 	 RHEL  7.1 & SLES12
       
 	  To build individual jar files and execute testcases run the following command:
     ```
@@ -83,10 +82,14 @@ _ii) A directory `/<source_root>/` will be referred to in these instructions, th
 	```	
 	  In case you just want the jars, without running testcases execute the following:
 	```
-	mvn clean install -DskipBrowser -DskipTests -fn
+	 mvn clean install -DskipBrowser -DskipTests -fn
 	```
-
-		
+ 9. Running Neo4j
+	
+	```
+	cd <source_root>/neo4j-2.3/community/server
+	mvn clean compile exec:java
+	```
 
  10. **General Note**
 	
@@ -97,19 +100,13 @@ _ii) A directory `/<source_root>/` will be referred to in these instructions, th
 	
 	ii) Some of the test cases might fail due to time-out. In such a case you will have to increase the timeout for that particular test case in the source code. See the build logs to determine the failed testcase and the source file.
 	 
-		For e.g
+	For e.g
 	 
 	 ```
 	 At Line 465 change SEMI_LONG_TIMEOUT_MILLIS to LONG_TIMEOUT_MILLIS in file <source_root>/neo4j2.3/community/io/src/test/java/org/neo4j/io/pagecache/PageCacheTest.java
 	 At Line 533 change SHORT_TIMEOUT_MILLIS to LONG_TIMEOUT_MILLIS in file <source_root>/neo4j2.3/community/io/src/test/java/org/neo4j/io/pagecache/PageCacheTest.java
 	 ```
 	
- 13. Running Neo4j
-	
-	```
-	cd <source_root>/neo4j-2.3/community/server
-	mvn clean compile exec:java
-	```
 	**NOTE:** *After running the above command Neo4j would be running on `localhost:7474`.*
 
 	
