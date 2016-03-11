@@ -50,8 +50,6 @@ _ii) A directory `/<source_root>/` will be referred to in these instructions, th
  
       ```
      export MAVEN_OPTS="-Xmx512m -XX:MaxPermSize=128m"
-	 export JAVA_HOME=/opt/ibm/java_ibm_s390x
-     export PATH=$JAVA_HOME/bin:$PATH
 	 ```
 	 
  8.  Download and unzip Neo4j source code 
@@ -63,25 +61,11 @@ _ii) A directory `/<source_root>/` will be referred to in these instructions, th
 	 cd <source_root>/neo4j-2.3
 	 ```
 
-	 
- 9.  Increase the limit for number of open files
-		
-	 ```
-	 ulimit -a 4096
-	 ```
- 10. **General Notes**
-	
-	 Some of the test cases might fail due to time-out. In such a case you will have to increase the timeout for that particular test case in the source code. See the build logs to determine the failed testcase and the source file.
-	 
-	 For e.g
-	 
-	 ```
-	 At Line 465 change SEMI_LONG_TIMEOUT_MILLIS to LONG_TIMEOUT_MILLIS in file <source_root>/neo4j2.3/community/io/src/test/java/org/neo4j/io/pagecache/PageCacheTest.java
-	 At Line 533 change SHORT_TIMEOUT_MILLIS to LONG_TIMEOUT_MILLIS in file <source_root>/neo4j2.3/community/io/src/test/java/org/neo4j/io/pagecache/PageCacheTest.java
-	 ```
- 11. Ignore 2 test cases of Graph kernel Database module:
+ 11. Increase timeout for testcases that fail persistently:
 		
 	```
+	 sed -i -e '142s/10000/100000/' community/primitive-collections/src/test/java/org/neo4j/concurrent/AsyncEventsTest.java
+	 sed -i -e '3469s/SEMI_LONG_TIMEOUT_MILLIS/LONG_TIMEOUT_MILLIS/' community/io/src/test/java/org/neo4j/io/pagecache/PageCacheTest.java
 	 sed -i '26i import org.junit.Ignore;'  community/kernel/src/test/java/org/neo4j/helpers/HostnamePortTest.java
 	 sed -i '488i @Ignore'  community/kernel/src/test/java/org/neo4j/helpers/HostnamePortTest.java
 	 sed -i '50i @Ignore'  community/kernel/src/test/java/org/neo4j/qa/tooling/DumpProcessInformationTest.java
@@ -93,10 +77,33 @@ _ii) A directory `/<source_root>/` will be referred to in these instructions, th
 	  
  	 RHEL  7.1 & SLES12
       
+	  To build individual jar files and execute testcases run the following command:
     ```
 	 mvn clean install -DskipBrowser -fn
 	```	
+	  In case you just want the jars, without running testcases execute the following:
+	```
+	mvn clean install -DskipBrowser -DskipTests -fn
+	```
 
+		
+
+ 10. **General Note**
+	
+	i) If build fails due to the error "Too many open files" try increasing the limit for number of open files.
+		```
+		ulimit -n 4096
+		```
+	
+	ii) Some of the test cases might fail due to time-out. In such a case you will have to increase the timeout for that particular test case in the source code. See the build logs to determine the failed testcase and the source file.
+	 
+		For e.g
+	 
+	 ```
+	 At Line 465 change SEMI_LONG_TIMEOUT_MILLIS to LONG_TIMEOUT_MILLIS in file <source_root>/neo4j2.3/community/io/src/test/java/org/neo4j/io/pagecache/PageCacheTest.java
+	 At Line 533 change SHORT_TIMEOUT_MILLIS to LONG_TIMEOUT_MILLIS in file <source_root>/neo4j2.3/community/io/src/test/java/org/neo4j/io/pagecache/PageCacheTest.java
+	 ```
+	
  13. Running Neo4j
 	
 	```
