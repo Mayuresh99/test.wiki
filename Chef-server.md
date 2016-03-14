@@ -23,10 +23,11 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     ```
     On SLES 11 systems
     ```shell
-    zypper install git make gcc47 tar gcc47-c++ bison flex libopenssl-devel libyaml-devel libffi-devel readline-devel zlib-devel ncurses-devel make wget tar autoconf patch bzip2 java-1_7_0-ibm-devel libxml2-devel curl timezone
+    zypper install git make gcc47 tar gcc47-c++ bison flex libopenssl-devel libyaml-devel libffi-devel readline-devel zlib-devel ncurses-devel make wget tar autoconf patch bzip2 java-1_7_0-ibm libxml2-devel curl timezone
     ```
     You may already have some of these packages installed - install any that are missing if needed.  
     _**Note:** The `tcl-devel`, `tk-devel` and `gdbm-devel` packages should NOT be installed (otherwise the Ruby build process will incorporate them and Chef Server Omnibus may fail with a healthcheck dependency error later)_
+
 2. Correct the gcc linking for SLES 11 **only**
 
     ```shell
@@ -39,12 +40,15 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     ln -s /usr/bin/gcc /usr/bin/cc
     ln -s /usr/bin/g++ /usr/bin/c++
     ```
-    _**Note:** This is necessary because the standard gcc version available on SLES 11 is 4.3, and chef requires 4.4+ to build, but the 4.7 gcc package available on SLES 11 suffixes all the executables_
+    _**Note:** This is necessary because the standard gcc version available on SLES 11 is 4.3, and chef requires 4.4+ to build, but the 4.7 gcc package available on SLES 11 suffixes all the executables._
+
 3. Build Ruby from source (**only for RHEL 6.6 / SLES 11 / SLES 12**)
 
     **WARNING:** Do not perform the Ruby install dependencies step as that specifies the tcl / tk / gdbm libraries. The dependencies above cover the Ruby build process. If you already have tcl-devel, tk-devel or gdbm-devel installed you'll need to remove them for the duration of this build
     
     The Ruby version available on the RHEL 6.6 and SLES 11 package repositories is too low level and the Ruby version available on SLES 12 has some configuration issues so build and install Ruby yourself following the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby).
+
+    _**Note:** While installing Ruby on **RHEL6** and **SLES11** **GCC 6.0.0**  was installed, make sure while performing the below steps **GCC 6.0.0** version **should not** be used. It causes some compilation error for ncurses._
     
     Once you have completed the Ruby installation continue to follow the process below
 4. Correct the gem environment and install bundler
@@ -70,12 +74,12 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     cd $SRCRT
     git clone --depth 100 https://github.com/chef/omnibus-software
     git clone https://github.com/chef/chef-server
+    git clone --depth 100 https://github.com/chef/omnibus
     ```
     _**Note:** The `--depth 100` flag is used to reduce the amount downloaded, in the future this might mean that specific checkouts won't work (as the total number of commits has moved on), in that case either increase the value or omit the tag_  
 
-    **Only** the SLES and RHEL7 platforms require one additional repository (and one modification for SLES)
+    **Only** the SLES platforms require one modification for SLES.
     ```shell
-    git clone --depth 100 https://github.com/chef/omnibus
     vi omnibus/lib/omnibus/packager.rb
     ```
     Add update the packaging list to understand SLES platforms as follows:
@@ -101,7 +105,7 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     cd omnibus
     vi Gemfile
     ```
-    Update the Gemfile to add a couple of missing Gems (and on SLES and RHEL7 only point omnibus to the git repo downloaded earlier)
+    Update the Gemfile to add a couple of missing Gems and point omnibus to the git repo downloaded earlier
     ```ruby
     gem 'omnibus', path: '/<source_root>/omnibus'
     gem 'omnibus-software', github: 'opscode/omnibus-software'
@@ -109,9 +113,9 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     gem 'json'
     gem 'json_pure'
     ```
-    _**Note:** Add the `json` and `json_pure` gems on all platforms, but *ONLY* change the `gem 'omnibus'` line on SLES and RHEL7 platforms._  
+    _**Note:** Add the `json` and `json_pure` gems on all platforms, change the `gem 'omnibus'` line._  
     
-    Install following missing Gems only for **RHEL7** 
+    Install following missing Gems only for **RHEL** 
     ```shell
     gem install mixlib-shellout
     gem install chef-sugar
@@ -606,3 +610,4 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     rpm -e <chef_rpm_name>
     ```
     _**Note:** Where `<chef_rpm_name>` is the response from the `rpm -qa | gre..` line  (alternately you can use `rpm -qa | grep chef | xargs rpm -e` but be careful as this will uninstall anything containing chef). Finally after uninstalling check the `/opt/opscode` directory as some items may be left behindChef Server 12.1.2 on RHEL 7.1_6.6 or SLES 12_11.md
+
