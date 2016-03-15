@@ -376,15 +376,10 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
         **Note:** Comment out the whole if statement for version == "5.9"
     13. Update health_check.rb
     
-        For RHEL platforms the health_check.rb list is installed as a gem so the health_check.rb file would be found via the command below:
-        ```shell
-        find $GEM_HOME -name health_check.rb
-        ```
-        For SLES platforms we manually extracted the omnibus gem so it will be available in:
         ```shell
         vi $SRCRT/omnibus/lib/omnibus/health_check.rb
         ```
-        _**Note:** For RHEL platforms `vi` the result of the `find $GEM_HOME...` command_  
+		
         Within the `health_check.rb` file update the `WHITELIST_LIBS` array adding the following at the end:
         ```ruby
         WHITELIST_LIBS = [
