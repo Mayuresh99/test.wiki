@@ -40,15 +40,13 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     ln -s /usr/bin/gcc /usr/bin/cc
     ln -s /usr/bin/g++ /usr/bin/c++
     ```
-    _**Note:** This is necessary because the standard gcc version available on SLES 11 is 4.3, and chef requires 4.4+ to build, but the 4.7 gcc package available on SLES 11 suffixes all the executables._
+    _**Note:** This is necessary because the standard gcc version available on SLES 11 is 4.3, and chef requires 4.4+ to build, but the 4.7 gcc package available on SLES 11 suffixes all the executables. While creating above links if you get an error saying "link already exists" then remove the existing link and create using the above command._
 
 3. Build Ruby from source (**only for RHEL 6.6 / SLES 11 / SLES 12**)
 
     **WARNING:** Do not perform the Ruby install dependencies step as that specifies the tcl / tk / gdbm libraries. The dependencies above cover the Ruby build process. If you already have tcl-devel, tk-devel or gdbm-devel installed you'll need to remove them for the duration of this build
     
     The Ruby version available on the RHEL 6.6 and SLES 11 package repositories is too low level and the Ruby version available on SLES 12 has some configuration issues so build and install Ruby yourself following the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby).
-
-    _**Note:** While installing Ruby on **RHEL6** and **SLES11** **GCC 6.0.0**  was installed, make sure while performing the below steps **GCC 6.0.0** version **should not** be used. It causes some compilation error for ncurses._
     
     Once you have completed the Ruby installation continue to follow the process below
 4. Correct the gem environment and install bundler
@@ -58,7 +56,7 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     export PATH=$GEM_HOME/bin:$PATH
     gem install bundler
     ```
-    _Where `<USER_HOME_DIR>` is the home directory of the user you are installing under._  
+    _Where `<USER_HOME_DIR>` is the home directory of the user you are installing under and avoid `/root` directory as a home directory of the user._  
     _**Note:** Run `gem env` to verify the state of the environment, if later on you have issues installing / running ruby gems please ensure the environment is set correctly._
 5. Setup `<source_root>` and `$SRCRT`
 
@@ -128,6 +126,9 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     git config --global user.email "you@example.com"
     ```
     _**Note:** Git needs to be configured with at least a user.email (if this is already set then there is no need to update it) in order for the git caching to work - the caching is useful to recover from missing any steps without having to do a complete rebuild. If you'd prefer not to have to configure git you can disable git caching in **7.i**_
+
+    _**WARNING:** While installing Ruby on **RHEL6** and **SLES11** **GCC 6.0.0**  was installed, make sure while performing the below steps **GCC 6.0.0** version **should not** be used. It causes some compilation error for ncurses._
+
 7. Update a number of different files
 
     1. Update omnibus.rb
@@ -605,4 +606,5 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     rpm -e <chef_rpm_name>
     ```
     _**Note:** Where `<chef_rpm_name>` is the response from the `rpm -qa | gre..` line  (alternately you can use `rpm -qa | grep chef | xargs rpm -e` but be careful as this will uninstall anything containing chef). Finally after uninstalling check the `/opt/opscode` directory as some items may be left behindChef Server 12.1.2 on RHEL 7.1_6.6 or SLES 12_11.md
+
 
