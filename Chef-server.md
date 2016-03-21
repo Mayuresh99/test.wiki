@@ -1,4 +1,4 @@
-The **Chef Server Omnibus** RPM can be built for Linux on z Systems running RHEL 7.1/6.6 or SLES 12/11 by following these instructions.  Version 12.1.2 has been successfully built & tested this way.
+The **Chef Server Omnibus** RPM can be built for Linux on z Systems running RHEL 7.1/6.6 or SLES 12/11 by following these instructions.  Version 12.4.1 has been successfully built & tested this way.
 
 _**General Notes:**_ 	
 _i) When following the steps below please use a superuser / root. This isn't best practise (but the build process is much more stable as a superuser) however this RPM could be built on a VM / Container so that root isn't exposed._  
@@ -40,13 +40,15 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     ln -s /usr/bin/gcc /usr/bin/cc
     ln -s /usr/bin/g++ /usr/bin/c++
     ```
-    _**Note:** This is necessary because the standard gcc version available on SLES 11 is 4.3, and chef requires 4.4+ to build, but the 4.7 gcc package available on SLES 11 suffixes all the executables. While creating above links if you get an error saying "link already exists" then remove the existing link and create using the above command._
+    _**Note:** This is necessary because the standard gcc version available on SLES 11 is 4.3, and chef requires 4.4+ to build, but the 4.7 gcc package available on SLES 11 suffixes all the executables._
 
 3. Build Ruby from source (**only for RHEL 6.6 / SLES 11 / SLES 12**)
 
     **WARNING:** Do not perform the Ruby install dependencies step as that specifies the tcl / tk / gdbm libraries. The dependencies above cover the Ruby build process. If you already have tcl-devel, tk-devel or gdbm-devel installed you'll need to remove them for the duration of this build
     
     The Ruby version available on the RHEL 6.6 and SLES 11 package repositories is too low level and the Ruby version available on SLES 12 has some configuration issues so build and install Ruby yourself following the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby).
+
+    _**Note:** While installing Ruby on **RHEL6** and **SLES11** **GCC 6.0.0**  was installed, make sure while performing the below steps **GCC 6.0.0** version **should not** be used. It causes some compilation error for ncurses._
     
     Once you have completed the Ruby installation continue to follow the process below
 4. Correct the gem environment and install bundler
@@ -56,7 +58,7 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     export PATH=$GEM_HOME/bin:$PATH
     gem install bundler
     ```
-    _Where `<USER_HOME_DIR>` is the home directory of the user you are installing under and avoid `/root` directory as a home directory of the user._  
+    _Where `<USER_HOME_DIR>` is the home directory of the user you are installing under._  
     _**Note:** Run `gem env` to verify the state of the environment, if later on you have issues installing / running ruby gems please ensure the environment is set correctly._
 5. Setup `<source_root>` and `$SRCRT`
 
@@ -99,7 +101,7 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
 
     ```shell
     cd $SRCRT/chef-server/
-    git checkout 12.1.2
+    git checkout 12.4.1
     cd omnibus
     vi Gemfile
     ```
@@ -125,10 +127,21 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     bundle install --binstubs
     git config --global user.email "you@example.com"
     ```
-    _**Note:** Git needs to be configured with at least a user.email (if this is already set then there is no need to update it) in order for the git caching to work - the caching is useful to recover from missing any steps without having to do a complete rebuild. If you'd prefer not to have to configure git you can disable git caching in **7.i**_
-
-    _**WARNING:** While installing Ruby on **RHEL6** and **SLES11** **GCC 6.0.0**  was installed, make sure while performing the below steps **GCC 6.0.0** version **should not** be used. It causes some compilation error for ncurses._
-
+    _**Note:**_
+    _i) Git needs to be configured with at least a user.email (if this is already set then there is no need to update it) in order for the git caching to work - the caching is useful to recover from missing any steps without having to do a complete rebuild. If you'd prefer not to have to configure git you can disable git caching in **7.i**._
+    _ii) If you get the following error "An error occurred while installing dep-selector-libgecode (1.0.2), and Bundler cannot continue.
+    Make sure that `gem install dep-selector-libgecode -v '1.0.2'` succeeds before bundling."
+    Follow the steps mentioned below:_
+    
+    Manually install gecode (for RHEL7 only):
+    ```shell
+    wget http://www.gecode.org/download/gecode-3.7.3.tar.gz /
+    tar -xvf gecode-3.7.3.tar.gz
+    cd gecode-3.7.3
+    ./configure && make && make install
+    USE_SYSTEM_GECODE=1 gem install dep-selector-libgecode
+    ```
+   
 7. Update a number of different files
 
     1. Update omnibus.rb
@@ -320,17 +333,17 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
         cd $SRCRT/chef-server/omnibus/
         vi config/software/opscode-chef-mover.rb
         ```
-        HiPE or High Performance Erlang as a requirement is a native compiler for Erlang, but isn't supported on Linux on z Systems yet. Removing the hipe requirement still works so we remove it from the `relx.config`
+        HiPE or High Performance Erlang as a requirement is a native compiler for Erlang, but isn't supported on Linux on z Systems yet. Removing the hipe requirement still works so we remove it from the `rebar.config`
         ```ruby
         build do
             env = with_standard_compiler_flags(with_embedded_path)
             
             make "distclean", env: env
-            command "cat relx.config | grep -v hipe > relx.config.mod", env: env
-            command "mv -f relx.config.mod relx.config", env: env
+            command "cat rebar.config | grep -v hipe > rebar.config.mod", env: env
+            command "mv -f rebar.config.mod rebar.config", env: env
             make "rel", env: env
         ```
-        _**Note:** We don't directly edit the `relx.config` file as it is updated each time the build is run, but simply remove the `hipe` dependency at build time with the two additional `command` lines above_
+        _**Note:** We don't directly edit the `rebar.config` file as it is updated each time the build is run, but simply remove the `hipe` dependency at build time with the two additional `command` lines above_
     11. Update opscode-solr4.rb
     
         ```shell
@@ -563,6 +576,24 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
         ```
         _**Note:** We do not change the `source md5:` entry for version `1.0.1p` so that we know the version we've downloaded is the version we were expecting_
 
+    19. Add chef_objects to the applications in oc_chef_authz.app.src.
+        
+        To avoid chef_object from being undefined we need to compile oc_chef_authz before chef_objects by doing the following:
+		```
+		cd $SRCRT/chef-server/
+		vi src/oc_erchef/apps/oc_chef_authz/src/oc_chef_authz.app.src
+		```
+		
+		Add chef_objects to the applications as mentioned below:
+		```
+		{applications, [kernel,
+				  stdlib,
+				  stats_hero,
+				  chef_objects,
+				  sqerl]},
+		{mod, {oc_chef_authz_app, []}}
+        ```
+     
 8. Install or stub fakeroot and build Chef Server Omnibus
 
     You may already have fakeroot available on your system, but if not (and as we are building as root) you can use the following to temporarily stub fakeroot:
@@ -605,6 +636,4 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     rpm -qa | grep chef
     rpm -e <chef_rpm_name>
     ```
-    _**Note:** Where `<chef_rpm_name>` is the response from the `rpm -qa | gre..` line  (alternately you can use `rpm -qa | grep chef | xargs rpm -e` but be careful as this will uninstall anything containing chef). Finally after uninstalling check the `/opt/opscode` directory as some items may be left behindChef Server 12.1.2 on RHEL 7.1_6.6 or SLES 12_11.md
-
-
+    _**Note:** Where `<chef_rpm_name>` is the response from the `rpm -qa | gre..` line  (alternately you can use `rpm -qa | grep chef | xargs rpm -e` but be careful as this will uninstall anything containing chef). Finally after uninstalling check the `/opt/opscode` directory as some items may be left behindChef Server 12.4.1 on RHEL 7.1_6.6 or SLES 12_11.md
