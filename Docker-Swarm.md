@@ -96,10 +96,11 @@ _**Note:** If above command gives git version lesser than 1.8.5, then follow bel
  2. Create a static file 'mycluster' in `<source_root>` on the swarm manager, containing the IP address and docker port of the nodes
 	Keep the file contents in the following format:
 	
-		ip1:port
-		ip2:port
-		ip3:port
+		<node-ip1>:<port>
+		<node-ip2>:<port>
+		<node-ip3>:<port>
 
+         where port is the node docker port on which docker was started in previous step
  3. Start the swarm manager
        ```
     swarm manage --host=0.0.0.0:2375  file://<source_root>/mycluster
