@@ -1,6 +1,6 @@
 
 # Building Docker Swarm
-Docker Swarm 1.1.0 can be built and tested on Linux on z Systems (RHEL 7.1, SLES 12 and Ubuntu) by following these instructions.
+Docker Swarm 1.1.0 can be built and tested on Linux on z Systems (RHEL 7.1, SLES 12 and Ubuntu 16.04) by following these instructions.
 
 _**General Notes:**_  
 _i) When following the steps below please use a standard permission user unless otherwise specified._  
@@ -93,14 +93,14 @@ _**Note:** If above command gives git version lesser than 1.8.5, then follow bel
     docker -H tcp://0.0.0.0:2375 -d  
       ```
 	
- 2. Create a static file 'mycluster' in `<source_root>` on the swarm manager, containing the IP address and docker port of the nodes
-	Keep the file contents in the following format:
-	
-		<node-ip1>:<port>
-		<node-ip2>:<port>
-		<node-ip3>:<port>
+ 2. Create a static file 'mycluster' in `<source_root>` on the swarm manager, containing the IP address and docker port of the nodes. Keep the file contents in the following format:
 
-         where port is the node docker port on which docker was started in previous step
+	
+           node-ip1:port
+           node-ip2:port
+           node-ip3:port
+        
+   
  3. Start the swarm manager
        ```
     swarm manage --host=0.0.0.0:2375  file://<source_root>/mycluster
