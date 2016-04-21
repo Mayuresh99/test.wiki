@@ -89,12 +89,11 @@ _**Note:** If above command gives git version lesser than 1.8.5, then follow bel
 ### Section 4: Starting the swarm manager and registering nodes
  
  1. A node should be listening to the tcp port of swarm manager. First start docker with -H flag on the node
-
-	```
-       docker -H tcp://0.0.0.0:2375 -d  
-        ```
+      ```
+    docker -H tcp://0.0.0.0:2375 -d  
+      ```
 	
- 2. Create a static file 'mycluster' on the swarm manager, containing the IP address and docker port number of the nodes
+ 2. Create a static file 'mycluster' in `<source_root>` on the swarm manager, containing the IP address and docker port of the nodes
 	Keep the file contents in the following format:
 	
 		ip1:port
@@ -103,21 +102,23 @@ _**Note:** If above command gives git version lesser than 1.8.5, then follow bel
 
  3. Start the swarm manager
        ```
-		swarm manage --host=0.0.0.0:2375  file://<source_root>/mycluster
+    swarm manage --host=0.0.0.0:2375  file://<source_root>/mycluster
        ```	
-	You will see messages like 
-	**Listening for HTTP                            addr=0.0.0.0:2375 proto=tcp**
-        **Registered engine	                        at <node-ip>**	
+    You should see log messages like:
+      ```
+    Listening for HTTP                        addr=0.0.0.0:2375 proto=tcp
 
-	on stdout
+    Registered engine	                      at <node-ip>
+      ```
+	on the stdout
 	
  4. Once the Setup is complete You can check if you are able to manage the nodes using regular docker commands
 	```
 	docker -H tcp://<swarm_ip:swarm_port> ps
 	docker -H tcp://<swarm_ip:swarm_port> info
 	```
-	where  swarm_ip: is the ip on which manager has been started
-		   swarm_port : the port used while starting the manager
+	where  *swarm_ip*: is the ip on which manager has been started
+		   *swarm_port*: the port used while starting the manager
 
 
 ## References:
