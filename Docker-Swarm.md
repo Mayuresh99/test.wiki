@@ -1,13 +1,13 @@
 
 # Building Docker Swarm
-Docker Swarm 1.1.0 can be built and tested on Linux on z Systems (RHEL 7.1, SLES 12 and Ubuntu 16.04) by following these instructions.
+Docker Swarm 1.1.0 can be built and tested on Linux on z Systems (RHEL 7.1, SLES 12 and Ubuntu 10.04) by following these instructions.
 
 _**General Notes:**_  
 _i) When following the steps below please use a standard permission user unless otherwise specified._  
 _ii) A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._   
 
 ### Section 1: Install the following Dependencies
-* go (Refer [go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) recipe)  _For ubuntu this is provided by the golang package. Hence directly install golang for ubuntu_
+* go (Refer [go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) recipe)  _For Ubuntu, use apt-get to install golang package from the repository._
 * git
 
 RHEL7:
