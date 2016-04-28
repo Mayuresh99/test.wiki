@@ -1,13 +1,13 @@
 The **Chef Server Omnibus** RPM can be built for Linux on z Systems running RHEL 7.1/6.6 or SLES 12/11 by following these instructions.  Version 12.4.1 has been successfully built & tested this way.
 
 _**General Notes:**_ 	
-_i) When following the steps below please use a superuser / root. This isn't best practise (but the build process is much more stable as a superuser) however this RPM could be built on a VM / Container so that root isn't exposed._  
+_i) When following the steps below please use a super user / root. This isn't best practice (but the build process is much more stable as a super user) however this RPM could be built on a VM / Container so that root isn't exposed._  
 _ii) A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it. During the build the environment variable `$SRCRT` will be set to hold this and make the recipe easier to follow_  
 _iii) For convenience `vi` has been used in the instructions below when editing files, replace with your desired editing program if required_
 
 ## Building Chef Server Omnibus
 
-1. Install the build time dependencies
+1. Install the build dependencies
 
     On RHEL 7.1 systems
     ```shell
@@ -28,7 +28,7 @@ _iii) For convenience `vi` has been used in the instructions below when editing 
     You may already have some of these packages installed - install any that are missing if needed.  
     _**Note:** The `tcl-devel`, `tk-devel` and `gdbm-devel` packages should NOT be installed (otherwise the Ruby build process will incorporate them and Chef Server Omnibus may fail with a healthcheck dependency error later)_
 
-2. Install other build dependency(Only for RHEL6): **git >= 1.8.5**  
+2. Install other build dependency (Only for RHEL6): **git >= 1.8.5**  
 _Git version 1.8.5 or later is required to build this version of Chef-Server. Update git version >= 1.8.5 by building it from source._
 
   1. _[Optional]_ Check the version of any existing git executable.
@@ -77,7 +77,7 @@ _**Note:** If above command gives git version lesser than 1.8.5, then follow bel
 
 4. Build Ruby from source (**only for RHEL 6.6 / SLES 11 / SLES 12**)
 
-    **WARNING:** **Do not perform the Ruby install dependencies step as that specifies the tcl / tk / gdbm libraries. The dependencies above cover the Ruby build process. If you already have tcl-devel, tk-devel or gdbm-devel installed you'll need to remove them for the duration of this build.**
+    **WARNING:** Do not perform the Ruby install dependencies step as that specifies the tcl / tk / gdbm libraries. The dependencies above cover the Ruby build process. If you already have tcl-devel, tk-devel or gdbm-devel installed you'll need to remove them for the duration of this build.
     
     The Ruby version available on the RHEL 6.6 and SLES 11 package repositories is too low level and the Ruby version available on SLES 12 has some configuration issues so build and install Ruby yourself following the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby).
 
@@ -129,7 +129,7 @@ _**Note:** If above command gives git version lesser than 1.8.5, then follow bel
     }.freeze
     ```
     _**Note:** `'suse'` was added and pointing to RPM to support SLES platforms_  
-    This is because the omnibus gem doesn't support / recognise `'suse'` as a platform and so drops into a `makeself` package.
+    This is because the omnibus gem doesn't support / recognize `'suse'` as a platform and so drops into a `makeself` package.
 8. Checkout the required version of Chef Server and download the Ruby Gem requirements
 
     ```shell
@@ -138,7 +138,7 @@ _**Note:** If above command gives git version lesser than 1.8.5, then follow bel
     cd omnibus
     vi Gemfile
     ```
-    Update the Gemfile to add a couple of missing Gems and point omnibus to the git repo downloaded earlier. Point the  omnibus-software to the 'opscode/omnibus-software''
+    Update the Gemfile to add a couple of missing Gems and point omnibus to the git repo downloaded earlier. Point the omnibus-software to the 'opscode/omnibus-software'
     ```ruby
     gem 'omnibus', path: '/<source_root>/omnibus'
     gem 'omnibus-software', github: 'opscode/omnibus-software'
@@ -161,7 +161,9 @@ _**Note:** If above command gives git version lesser than 1.8.5, then follow bel
     git config --global user.email "you@example.com"
     ```
     _**Note:**_
+	
     _i) Git needs to be configured with at least a user.email (if this is already set then there is no need to update it) in order for the git caching to work - the caching is useful to recover from missing any steps without having to do a complete rebuild. If you'd prefer not to have to configure git you can disable git caching in **7.i**._
+
     _ii) If you get the following error "An error occurred while installing dep-selector-libgecode (1.0.2), and Bundler cannot continue.
     Make sure that `gem install dep-selector-libgecode -v '1.0.2'` succeeds before bundling."
     Follow the steps mentioned below:_
@@ -174,7 +176,14 @@ _**Note:** If above command gives git version lesser than 1.8.5, then follow bel
     ./configure && make && make install
     USE_SYSTEM_GECODE=1 gem install dep-selector-libgecode
     ```
-   
+
+    _iii) If you get the following error "An error occurred while installing rack (1.6.4), and Bundler cannot continue.
+    Make sure that `gem install rack -v '1.6.4'` succeeds before bundling."._
+
+    Install the gem manually as mentioned below (for SLES11 only):
+    ```shell
+    gem install rack
+    ```
 9. Update a number of different files
 
     1. Update omnibus.rb
@@ -411,7 +420,7 @@ _**Note:** If above command gives git version lesser than 1.8.5, then follow bel
         #    patch source: "ncurses-5.9-gcc-5.patch", plevel: 1
         #  end
         ```
-        **Note:** Comment out the whole if statement for version == "5.9"
+        _**Note:** Comment out the whole if statement for version == "5.9"_
     13. Update health_check.rb
     
         ```shell
@@ -459,7 +468,7 @@ _**Note:** If above command gives git version lesser than 1.8.5, then follow bel
         --> /lib64/libz.so.1 (0x000003fffcb61000)
         --> /usr/lib64/libpng16.so.16 (0x000003fffcb20000)
         ```
-        Then you have additional libraries that have been incorporated into the build (most likely as part of the Ruby build that supports chef-server). At this point you have two choices, first you can ensure those libraries aren't present and start the build prpocess again or secondly you can add the libraries to the whitelist.
+        Then you have additional libraries that have been incorporated into the build (most likely as part of the Ruby build that supports chef-server). At this point you have two choices, first you can ensure those libraries aren't present and start the build process again or secondly you can add the libraries to the whitelist.
         
         **WARNING: Adding libraries to the whitelist may cause problems when using the produced RPM - if this occurs either add the libraries to the machine before installing the RPM or rebuild the RPM without those libraries present**
         
@@ -471,7 +480,7 @@ _**Note:** If above command gives git version lesser than 1.8.5, then follow bel
             PROVIDED BY: /usr/lib64/libXss.so.1 (0x000003fffcd88000)
             FAILED BECAUSE: Unsafe dependency
         ```
-        For each unique entry you need to add a line to the whitelist that matches the library that is missing, in the above example the line would be `/libXss\.so/,`, it must have a `/` at the beginning and end of the text and any `.` must be escaped `\.` - essentially it is a regex that matches against the the line `libXss.so.1` in order to continue the build.
+        For each unique entry you need to add a line to the whitelist that matches the library that is missing, in the above example the line would be `/libXss\.so/,`, it must have a `/` at the beginning and end of the text and any `.` must be escaped `\.` - essentially it is a regex that matches against the line `libXss.so.1` in order to continue the build.
     14. Remove VERISIGN certificates
     
         ```shell
@@ -579,7 +588,7 @@ _**Note:** If above command gives git version lesser than 1.8.5, then follow bel
 			  0},
   
         ```
-        _**Note:** Add the `cf` 3 lines just after bcrypt._
+        _**Note:** Add the `cf` 4 lines just after bcrypt._
 
 
     19. Update openssl.rb (SLES 11 **only**)
@@ -601,12 +610,12 @@ _**Note:** If above command gives git version lesser than 1.8.5, then follow bel
         ```
         _**Note:** We do not change the `source md5:` entry for version `1.0.1p` so that we know the version we've downloaded is the version we were expecting_
 
-    20. Add chef_objects to the applications in oc_chef_authz.app.src.
+    20. Add chef_objects to the applications in oc_chef_authz.app.src
         
         To avoid chef_object from being undefined we need to compile oc_chef_authz before chef_objects by doing the following:
 		```
 		cd $SRCRT/chef-server/
-		vi ../src/oc_erchef/apps/oc_chef_authz/src/oc_chef_authz.app.src
+		vi src/oc_erchef/apps/oc_chef_authz/src/oc_chef_authz.app.src
 		```
 		
 		Add chef_objects to the applications as mentioned below:
@@ -626,11 +635,31 @@ _**Note:** If above command gives git version lesser than 1.8.5, then follow bel
     echo '"$@"' > /usr/bin/fakeroot
     chmod +x /usr/bin/fakeroot
     ```
-    _**Note:** Don't forget to remove the fakeroot script after the build has completed_
+    _**Note:**_ 
+	
+    _i) Don't forget to remove the fakeroot script after the build has completed_
+
+    _ii) Remove gccgo path from the PATH variable only for SLES11 and RHEL6 before starting the build as it causes problems while building ncurses module._
+
     ```shell
     cd $SRCRT/chef-server/omnibus/
     bin/omnibus build chef-server
     ```
+
+    _**Note:**  If you get the following error "===> cc1plus: warnings being treated as errors
+c_src/double-conversion/utils.h: In function 'void double_conversion::CutToMaxSignificantDigits(double_conversion::Vector<const char>, int, char*, int*)':
+c_src/double-conversion/utils.h:195: error: assuming signed overflow does not occur when assuming that (X - c) >= X is always false"_
+
+    Add the following statement to the config files of the failed modules (for e.g. oc_erchef, opscode_chef-mover etc.) and start the build process again and it should build the second time.
+    ```shell
+    cd $SRCRT/chef-server/omnibus/config/software
+    vi oc_erchef.rb
+    ```
+    Add the below line to the file.
+    ```shell
+    env['CPPFLAGS'] << " -fno-strict-overflow "
+    ```
+ 
     _**Note:** Occasionally during the download phase there will be errors similar to `...net_fetcher.rb:180:in 'each': comparison of NilClass with 861 failed (ArgumentError)...`, if you see these, start the build process again and it should download the second time._  
     
     Once this completes your built RPM will be in the `pkg` subdirectory.  
@@ -641,7 +670,7 @@ _**Note:** If above command gives git version lesser than 1.8.5, then follow bel
     # or #
     bin/omnibus clean chef-server --purge
     ```
-    These will clean the build tree in the first case and purge the downloaded files in the second (causing it to redownload everything). Removing the git cache is a little more direct:
+    These will clean the build tree in the first case and purge the downloaded files in the second (causing it to download everything). Removing the git cache is a little more direct:
     ```shell
     rm -rf /var/cache/omnibus/cache/git_cache/
     ```
@@ -661,4 +690,4 @@ _**Note:** If above command gives git version lesser than 1.8.5, then follow bel
     rpm -qa | grep chef
     rpm -e <chef_rpm_name>
     ```
-    _**Note:** Where `<chef_rpm_name>` is the response from the `rpm -qa | gre..` line  (alternately you can use `rpm -qa | grep chef | xargs rpm -e` but be careful as this will uninstall anything containing chef). Finally after uninstalling check the `/opt/opscode` directory as some items may be left behindChef Server 12.4.1 on RHEL 7.1_6.6 or SLES 12_11.md
+    _**Note:** Where `<chef_rpm_name>` is the response from the `rpm -qa | gre..` line  (alternately you can use `rpm -qa | grep chef | xargs rpm -e` but be careful as this will uninstall anything containing chef). Finally after uninstalling check the `/opt/opscode` directory as some items may be left behind._
